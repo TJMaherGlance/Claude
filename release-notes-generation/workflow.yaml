@@ -1,0 +1,45 @@
+# Identity — set by naming-workflows
+workflow: release-notes-generation
+display_name: Release Notes Generation
+description: >-
+  Fetches every ticket in a Jira release, drafts a one-sentence internal/external
+  note per ticket, and gauges each ticket's documentation-update likelihood.
+  Produces a Confluence release entry and website markdown file after human review.
+process_outcome: Published release notes
+
+# Classification
+business_process:            # standalone workflow — not part of a larger process
+sequence:                    # n/a (standalone)
+status: in-production
+type: augmented
+autonomy: guided
+trigger: "Manual — TJ pastes a Jira release page URL at the start of a release cycle"
+owner: "TJ Maher (tjmaher@glance.net)"
+
+# Operations
+platform: cowork
+health:
+last_run:
+apps: [Jira, Confluence]
+assets_used: [release-notes-generation, ticket-note-generator, doc-impact-gauge]
+
+# Framework state
+definition_type:
+current_step: 6               # already built and running in production (Run stage)
+last_updated: 2026-07-06
+next_review:
+artifacts:
+  requirements:
+  sop: sops/release-notes-generation-sop.md
+  design_spec:
+  platform_artifacts:
+    - outputs/glance-skills-backup/release-notes-generation/SKILL.md
+    - outputs/glance-skills-backup/ticket-note-generator/SKILL.md
+    - outputs/glance-skills-backup/doc-impact-gauge/SKILL.md
+  test_results:
+  run_guide:
+  run_log:
+  improvement_plan:
+
+# Optional mirror
+notion_url: ""
